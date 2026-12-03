@@ -1,1 +1,57 @@
 
+📡 /tool romon
+✅ set enabled=yes
+
+🏷️ /system identity
+🆔 set name=R2-DYY
+
+🌐 /routing ospf network
+➕ add area=backbone network=10.10.10.0/24
+➕ add area=backbone network=192.168.1.0/24
+
+🛣️ /ip route
+➕ add distance=1 dst-address=192.168.2.0/24 gateway=192.168.1.1
+➕ add distance=1 dst-address=20.20.20.0/24 gateway=192.168.1.1
+
+🌍 /ip dhcp-server network
+➕ add address=10.10.10.0/24 dns-server=8.8.8.8 gateway=10.10.10.1
+
+🔌 /ip dhcp-client
+🔄 add disabled=no interface=ether1
+
+📍 /ip address
+➕ add address=10.10.10.1/24 interface=bridge1 network=10.10.10.0
+➕ add address=192.168.1.2/24 interface=ether1 network=192.168.1.0
+
+🌉 /interface bridge port
+➕ add bridge=bridge1 interface=ether7
+➕ add bridge=bridge1 interface=ether6
+➕ add bridge=bridge1 interface=ether5
+➕ add bridge=bridge1 interface=ether4
+➕ add bridge=bridge1 interface=ether3
+➕ add bridge=bridge1 interface=ether2
+
+🧭 /routing ospf instance
+⚙️ set [ find default=yes ] router-id=2.2.2.2
+
+📡 /ip dhcp-server
+➕ add address-pool=dhcp_pool0 disabled=no interface=bridge1 name=dhcp1
+
+🏊 /ip pool
+➕ add name=dhcp_pool0 ranges=10.10.10.2-10.10.10.254
+
+📶 /interface wireless security-profiles
+🔐 set [ find default=yes ] supplicant-identity=MikroTik
+
+🖧 /interface ethernet
+🔧 set [ find default-name=ether8 ] disable-running-check=no
+🔧 set [ find default-name=ether7 ] disable-running-check=no
+🔧 set [ find default-name=ether6 ] disable-running-check=no
+🔧 set [ find default-name=ether5 ] disable-running-check=no
+🔧 set [ find default-name=ether4 ] disable-running-check=no
+🔧 set [ find default-name=ether3 ] disable-running-check=no
+🔧 set [ find default-name=ether2 ] disable-running-check=no
+🔧 set [ find default-name=ether1 ] disable-running-check=no
+
+🌉 /interface bridge
+➕ add name=bridge1
